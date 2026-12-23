@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oshi-clip"
+version = "0.1.0"
+description = "Local video clipping and multilingual subtitles for AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Indrico"}]
+dependencies = ["Pillow>=10"]
+
+[project.optional-dependencies]
+speech = ["faster-whisper>=1.1,<2"]
+youtube = ["yt-dlp[default]"]
+
+[project.scripts]
+oshi-clip = "oshi_clip.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Indrico/oshi-clip"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oshi_clip = ["templates/*.json"]
